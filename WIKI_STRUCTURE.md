@@ -185,22 +185,22 @@ wiki/
 ### Files to Update When...
 
 **Adding a new system**:
-- Update [Engine - Detailed](https://github.com/57ave/R-type/wiki/engine-detailed.md)
-- Add to [File Structure](https://github.com/57ave/R-type/wiki/reference/file-structure.md)
-- Update [Build and Run](https://github.com/57ave/R-type/wiki/build-and-run.md) if dependencies change
+- Update [Engine - Detailed](https://github.com/57ave/R-type/engine-detailed.md)
+- Add to [File Structure](https://github.com/57ave/R-type/reference/file-structure.md)
+- Update [Build and Run](https://github.com/57ave/R-type/build-and-run.md) if dependencies change
 
 **Changing network protocol**:
-- Update [Protocol Specification](https://github.com/57ave/R-type/wiki/protocol.md)
-- Review [Client Module](https://github.com/57ave/R-type/wiki/client-module.md)
-- Review [Server Module](https://github.com/57ave/R-type/wiki/server-module.md)
+- Update [Protocol Specification](https://github.com/57ave/R-type/protocol.md)
+- Review [Client Module](https://github.com/57ave/R-type/client-module.md)
+- Review [Server Module](https://github.com/57ave/R-type/server-module.md)
 
 **Adding game mechanics**:
-- Update [Gameplay Mechanics](https://github.com/57ave/R-type/wiki/gameplay-mechanics.md)
+- Update [Gameplay Mechanics](https://github.com/57ave/R-type/gameplay-mechanics.md)
 - Update Lua scripting guide if API changes
 
 **Modifying build process**:
-- Update [Build and Run](https://github.com/57ave/R-type/wiki/build-and-run.md)
-- Update [File Structure](https://github.com/57ave/R-type/wiki/reference/file-structure.md) if directories change
+- Update [Build and Run](https://github.com/57ave/R-type/build-and-run.md)
+- Update [File Structure](https://github.com/57ave/R-type/reference/file-structure.md) if directories change
 
 ### Quality Checklist
 
@@ -216,9 +216,9 @@ wiki/
 
 ## How to Use This Wiki
 
-1. **New to the project?** Start with the [README](https://github.com/57ave/R-type/wiki/README.md) and [Game Architecture](https://github.com/57ave/R-type/wiki/game-architecture.md)
+1. **New to the project?** Start with the [README](https://github.com/57ave/R-type/README.md) and [Game Architecture](https://github.com/57ave/R-type/game-architecture.md)
 
-2. **Want to contribute?** Read [Contributing](https://github.com/57ave/R-type/wiki/ontributing.md) and [Build and Run](https://github.com/57ave/R-type/wiki/build-and-run.md)
+2. **Want to contribute?** Read [Contributing](https://github.com/57ave/R-type/ontributing.md) and [Build and Run](https://github.com/57ave/R-type/build-and-run.md)
 
 3. **Need specific information?** Use the Quick Navigation above or search by role
 
