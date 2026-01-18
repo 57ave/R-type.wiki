@@ -1,82 +1,82 @@
 # R-Type Wiki Navigation
 
 ## 📚 Getting Started
-- **[Home](Home)**
-- **[README](README)**
-- **[Game Architecture Overview](game-architecture)**
-- **[Wiki Structure](WIKI_STRUCTURE)**
+- **[Home](https://github.com/57ave/R-type/wiki)**
+- **[README](https://github.com/57ave/R-type/wiki/README)**
+- **[Game Architecture Overview](https://github.com/57ave/R-type/wiki/game-architecture)**
+- **[Wiki Structure](https://github.com/57ave/R-type/wiki/WIKI_STRUCTURE)**
 
 ---
 
 ## 🏗️ Architecture
-- **[Architecture Index](architecture/README)**
-  - [Engine - Detailed](architecture/engine-detailed)
-  - [ECS System](architecture/ecs-system)
-  - [Client Module](architecture/client-module)
-  - [Server Module](architecture/server-module)
+- **[Architecture Index](https://github.com/57ave/R-type/wiki/architecture/README)**
+  - [Engine - Detailed](https://github.com/57ave/R-type/wiki/architecture/engine-detailed)
+  - [ECS System](https://github.com/57ave/R-type/wiki/architecture/ecs-system)
+  - [Client Module](https://github.com/57ave/R-type/wiki/architecture/client-module)
+  - [Server Module](https://github.com/57ave/R-type/wiki/architecture/server-module)
 
 ---
 
 ## 🎮 Gameplay
-- **[Gameplay Mechanics](gameplay-mechanics)**
+- **[Gameplay Mechanics](https://github.com/57ave/R-type/wiki/gameplay-mechanics)**
 - **Gameplay Details**
-  - [Enemy AI](gameplay/enemy-ai)
-  - [Power-ups](gameplay/power-ups)
+  - [Enemy AI](https://github.com/57ave/R-type/wiki/gameplay/enemy-ai)
+  - [Power-ups](https://github.com/57ave/R-type/wiki/gameplay/power-ups)
 
 ---
 
 ## 🌐 Networking
-- **[Networking Overview](networking/overview)**
-- **[Protocol Specification](networking/protocol)**
+- **[Networking Overview](https://github.com/57ave/R-type/wiki/networking/overview)**
+- **[Protocol Specification](https://github.com/57ave/R-type/wiki/networking/protocol)**
 
 ---
 
 ## 🛠️ Development
-- **[Build and Run](build-and-run)**
-- **[Development Tools](development-tools)**
-- **[Lua Scripting](lua-scripting)**
+- **[Build and Run](https://github.com/57ave/R-type/wiki/build-and-run)**
+- **[Development Tools](https://github.com/57ave/R-type/wiki/development-tools)**
+- **[Lua Scripting](https://github.com/57ave/R-type/wiki/lua-scripting)**
 
 ---
 
 ## 📖 Reference
-- **[File Structure](reference/file-structure)**
-- **[Contributing Guide](contributing)**
-- **[Troubleshooting](troubleshooting)**
-- **[Future Enhancements](future-enhancements)**
+- **[File Structure](https://github.com/57ave/R-type/wiki/reference/file-structure)**
+- **[Contributing Guide](https://github.com/57ave/R-type/wiki/contributing)**
+- **[Troubleshooting](https://github.com/57ave/R-type/wiki/troubleshooting)**
+- **[Future Enhancements](https://github.com/57ave/R-type/wiki/future-enhancements)**
 
 ---
 
 ## 👥 By Role
 
 ### 👨‍💻 Engine Developers
-1. [Engine - Detailed](architecture/engine-detailed)
-2. [ECS System](architecture/ecs-system)
-3. [Development Tools](development-tools)
-4. [File Structure](reference/file-structure)
+1. [Engine - Detailed](https://github.com/57ave/R-type/wiki/architecture/engine-detailed)
+2. [ECS System](https://github.com/57ave/R-type/wiki/architecture/ecs-system)
+3. [Development Tools](https://github.com/57ave/R-type/wiki/development-tools)
+4. [File Structure](https://github.com/57ave/R-type/wiki/reference/file-structure)
 
 ### 🎮 Game Developers
-1. [Gameplay Mechanics](gameplay-mechanics)
-2. [Enemy AI](gameplay/enemy-ai)
-3. [Power-ups](gameplay/power-ups)
-4. [Lua Scripting](lua-scripting)
+1. [Gameplay Mechanics](https://github.com/57ave/R-type/wiki/gameplay-mechanics)
+2. [Enemy AI](https://github.com/57ave/R-type/wiki/gameplay/enemy-ai)
+3. [Power-ups](https://github.com/57ave/R-type/wiki/gameplay/power-ups)
+4. [Lua Scripting](https://github.com/57ave/R-type/wiki/lua-scripting)
 
 ### 🌐 Network Programmers
-1. [Networking Overview](networking/overview)
-2. [Protocol Specification](networking/protocol)
-3. [Client Module](architecture/client-module)
-4. [Server Module](architecture/server-module)
+1. [Networking Overview](https://github.com/57ave/R-type/wiki/networking/overview)
+2. [Protocol Specification](https://github.com/57ave/R-type/wiki/networking/protocol)
+3. [Client Module](https://github.com/57ave/R-type/wiki/architecture/client-module)
+4. [Server Module](https://github.com/57ave/R-type/wiki/architecture/server-module)
 
 ### 🤝 Contributors
-1. [Contributing Guide](contributing)
-2. [Build and Run](build-and-run)
-3. [File Structure](reference/file-structure)
-4. [Troubleshooting](troubleshooting)
+1. [Contributing Guide](https://github.com/57ave/R-type/wiki/contributing)
+2. [Build and Run](https://github.com/57ave/R-type/wiki/build-and-run)
+3. [File Structure](https://github.com/57ave/R-type/wiki/reference/file-structure)
+4. [Troubleshooting](https://github.com/57ave/R-type/wiki/troubleshooting)
 
 ---
 
 ## 🔗 Quick Links
-- **[Game Module](architecture/game-module)** - Game logic structure
-- **[Community](COMPLETE_FILE_GUIDE)** - Complete file guide
+- **[Game Module](https://github.com/57ave/R-type/wiki/architecture/game-module)** - Game logic structure
+- **[Community](https://github.com/57ave/R-type/wiki/COMPLETE_FILE_GUIDE)** - Complete file guide
 
 ---
 
