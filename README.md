@@ -1,177 +1,81 @@
-# R-Type Game Wiki
+# Architecture Documentation
 
-Welcome to the **R-Type Game Wiki**! This is the comprehensive documentation hub for the R-Type game project. Whether you're a developer, contributor, or player, you'll find detailed information about the game's architecture, systems, gameplay, and development process.
+This folder contains detailed architectural documentation for the R-Type game. These documents provide in-depth information about how the game is structured and implemented.
 
 ## Quick Navigation
 
-### 🏗️ Architecture & Design
-- [Game Architecture](game-architecture.md) - High-level overview of the game structure
-- [Engine Module - Detailed](architecture/engine-detailed.md) - Core engine systems and components
-- [ECS System](architecture/ecs-system.md) - Entity-Component-System deep dive
-- [Game Module](architecture/game-module.md) - Gameplay logic and mechanics
-- [Client Module](architecture/client-module.md) - Client-side networking and rendering
-- [Server Module](architecture/server-module.md) - Server-side state management
+### Core Engine Architecture
+- **[Engine Module - Detailed](engine-detailed.md)** - Complete overview of the engine's subsystems (rendering, audio, input, scripting, networking)
+- **[ECS System - Deep Dive](ecs-system.md)** - Comprehensive guide to the Entity-Component-System pattern, including components, entities, systems, and the coordinator
 
-### 🛠️ Development & Building
-- [Build and Run](build-and-run.md) - Complete build instructions for all platforms
-- [Development Tools](development-tools.md) - Dev console, profiler, and debugging tools
-- [Lua Scripting](lua-scripting.md) - Lua integration and API reference
+### Multiplayer Architecture
+- **[Client Module](client-module.md)** - Client-side implementation details including connection management, input handling, state synchronization, and rendering
+- **[Server Module](server-module.md)** - Server-side implementation including client management, authoritative state, state broadcasting, and rule enforcement
 
-### 🎮 Gameplay
-- [Gameplay Mechanics](gameplay-mechanics.md) - Core game mechanics and rules
-- [Power-ups & Items](gameplay/power-ups.md) - Collectible items and their effects
+### Game-Specific
+- **[Game Module](game-module.md)** - Gameplay mechanics implementation including player controls, enemy AI, power-ups, and stage progression
 
-### 🔗 Networking
-- [Networking Overview](networking/overview.md) - Client-server communication
-- [Protocol Specification](networking/protocol.md) - Packet structure and types
-
-### 📚 Reference & Guides
-- [File Structure](reference/file-structure.md) - Project directory organization
-- [Contributing](contributing.md) - How to contribute to the project
-- [Troubleshooting](troubleshooting.md) - Solutions to common issues
-- [Future Enhancements](future-enhancements.md) - Planned features and improvements
-
----
-
-## Overview
-
-The R-Type game is a modern reimagining of the classic arcade shooter. It features:
-
-✨ **Key Features:**
-- **Multiplayer Support**: Real-time client-server networking
-- **Entity-Component System (ECS)**: Flexible, data-driven architecture
-- **Lua Scripting**: Dynamic gameplay configuration and customization
-- **Advanced Rendering**: SFML-based graphics with sprite animation
-- **Audio System**: Sound effects and music management
-- **Integrated Dev Tools**: In-game console and performance profiler
----
-
-## Architecture at a Glance
-
-The game is organized into four main modules:
+## Architecture Overview
 
 ```
-┌─────────────────────────────────────────────────┐
-│              R-Type Game                        │
-├─────────────────────────────────────────────────┤
-│                                                 │
-│  ┌──────────────┐         ┌──────────────┐     │
-│  │   Engine     │◄───────►│   Game       │     │
-│  │              │         │              │     │
-│  │ • ECS        │         │ • Logic      │     │
-│  │ • Rendering  │         │ • AI         │     │
-│  │ • Audio      │         │ • Mechanics  │     │
-│  │ • Scripting  │         │              │     │
-│  └──────────────┘         └──────────────┘     │
-│        ▲                          ▲             │
-│        │                          │             │
-│  ┌──────────────────────┬─────────────────┐    │
-│  │     Networking       │                 │    │
-│  ├──────────┬───────────┤                 │    │
-│  │  Client  │  Server   │                 │    │
-│  │          │           │                 │    │
-│  └──────────┴───────────┘                 │    │
-│                                           │    │
-└─────────────────────────────────────────────────┘
+┌────────────────────────────────────────┐
+│    Game Module (game-specific)         │
+│    - Gameplay mechanics                │
+│    - Player AI & Enemy AI              │
+└────────────────┬───────────────────────┘
+                 │
+                 ▼
+┌────────────────────────────────────────┐
+│    Engine Module (game-agnostic)       │
+│    - ECS system                        │
+│    - Rendering, Audio, Input           │
+│    - Lua scripting                     │
+└────────────────┬───────────────────────┘
+                 │
+         ┌───────┴───────┐
+         │               │
+    ┌────▼─────┐   ┌────▼──────┐
+    │  Client  │   │  Server    │
+    │ Module   │   │  Module    │
+    └──────────┘   └────────────┘
 ```
 
-For a detailed breakdown, see [Game Architecture](game-architecture.md).
+## Document Purpose
 
----
+Each document focuses on a specific aspect:
 
-## Documentation by Role
+| Document | Purpose | Audience |
+|----------|---------|----------|
+| Engine-Detailed | Complete engine architecture & subsystems | Developers working on engine systems |
+| ECS System | In-depth ECS pattern explanation & examples | Developers implementing components/systems |
+| Client Module | Network client implementation | Developers working on multiplayer features |
+| Server Module | Network server implementation | Developers working on multiplayer features |
+| Game Module | Game-specific mechanics | Game designers & gameplay programmers |
 
-### For Game Developers
-- Start with [Gameplay Mechanics](gameplay-mechanics.md)
-- Learn about [Lua Scripting](lua-scripting.md)
-- Check out [Power-ups](gameplay/power-ups.md)
-
-### For Engine Developers
-- Read [Engine Module - Detailed](architecture/engine-detailed.md)
-- Deep dive into [ECS System](architecture/ecs-system.md)
-- Explore [Development Tools](development-tools.md)
-
-### For Network Programmers
-- Start with [Networking Overview](networking/overview.md)
-- Study [Protocol Specification](networking/protocol.md)
-
-### For Contributors
-- Review [Contributing](contributing.md) guidelines
-- Check [File Structure](reference/file-structure.md)
-- Consult [Build and Run](build-and-run.md) for setup
-
----
-
-## Key Concepts
+## Key Patterns
 
 ### Entity-Component-System (ECS)
-A data-driven architecture where:
-- **Entities** are unique objects in the game world
-- **Components** store data (position, velocity, health, etc.)
-- **Systems** contain logic that operates on entities with specific components
-
-This separation makes the code modular, reusable, and performant.
-
-### Lua Integration
-The game uses Lua 5.4 with Sol2 for:
-- Dynamic gameplay configuration
-- Enemy behavior scripting
-- Hot-reloading of game logic
-- Dev console and profiler integration
+- Pure data-oriented design
+- Separates data (components) from logic (systems)
+- Enables composition over inheritance
 
 ### Client-Server Model
-Multiplayer is handled with:
-- **Server** maintains authoritative game state
-- **Clients** send player input and receive state updates
-- **UDP Protocol** for low-latency communication
-- **Tick-based synchronization** for deterministic gameplay
+- Server is authoritative source of truth
+- Clients send input and receive state updates
+- Ensures fair multiplayer gameplay
 
----
+## Getting Started
 
-## Common Tasks
+1. **New to the project?** Start with [Game Architecture](../game-architecture.md) for high-level overview
+2. **Working on engine?** Read [Engine-Detailed](engine-detailed.md) and [ECS System](ecs-system.md)
+3. **Working on networking?** Read [Client Module](client-module.md) and [Server Module](server-module.md)
+4. **Working on gameplay?** Read [Game Module](game-module.md) and reference [Gameplay Mechanics](../gameplay-mechanics.md)
 
-### Add a New Component
-1. Create header in `engine/include/components/`
-2. Add binding in `engine/src/scripting/ComponentBindings.cpp`
-3. Register with ECS in `Coordinator`
+## Related Documentation
 
-### Create a New System
-1. Inherit from `ECS::System`
-2. Implement `Init()`, `Update(float dt)`, `Shutdown()`
-3. Register in game initialization
-
-### Add Lua Script
-1. Create `.lua` file in `assets/scripts/`
-2. Use `LuaState::LoadScript(path)`
-3. Access via `GameAPI` functions
-
-### Add Enemy Type
-1. Define enemy in `assets/scripts/enemies_config.lua`
-2. Create behavior function in Lua
-3. Spawn via `EnemyFactory` or console
-
----
-
-## Resources
-
-- **[C++ Reference](https://cppreference.com/)**: C++ standard library
-- **[SFML Documentation](https://www.sfml-dev.org/documentation/)**: Graphics library
-- **[Lua Manual](https://www.lua.org/manual/5.4/)**: Lua language reference
-- **[Sol2 Documentation](https://sol2.readthedocs.io/)**: C++/Lua binding library
-
----
-
-## Getting Help
-
-- **Found a Bug?** Create an issue on GitHub
-- **Need Help?** Check [Troubleshooting](troubleshooting.md)
-- **Want to Contribute?** See [Contributing](contributing.md)
-- **Have Questions?** Read the relevant architecture document
-
----
-
-**Last Updated**: January 18, 2026  
-**Current Version**: 1.0.0  
-**Status**: Active Development
-
-Thank you for being part of the R-Type project! 🚀
+- [Game Architecture](../game-architecture.md) - High-level architecture overview
+- [Engine Overview](../engine.md) - Quick reference for engine responsibilities
+- [Game Overview](../game.md) - Quick reference for game module responsibilities
+- [Networking Overview](../overview.md) - Networking concepts
+- [Network Protocol](../protocol.md) - Wire protocol specifications
+- [Lua Scripting](../lua-scripting.md) - Scripting integration guide
