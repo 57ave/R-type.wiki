@@ -9,11 +9,12 @@
 ---
 
 ## 🏗️ Architecture
-- **[Architecture Index](https://github.com/57ave/R-type/wiki/architecture/README)**
+- **[Architecture Index](https://github.com/57ave/R-type/wiki/architecture)**
   - [Engine - Detailed](https://github.com/57ave/R-type/wiki/architecture/engine-detailed)
   - [ECS System](https://github.com/57ave/R-type/wiki/architecture/ecs-system)
   - [Client Module](https://github.com/57ave/R-type/wiki/architecture/client-module)
   - [Server Module](https://github.com/57ave/R-type/wiki/architecture/server-module)
+  - [Game Module](https://github.com/57ave/R-type/wiki/architecture/game-module)
 
 ---
 
@@ -75,7 +76,7 @@
 
 ## 🔗 Quick Links
 - **[Game Module](https://github.com/57ave/R-type/wiki/architecture/game-module)** - Game logic structure
-- **[Community](https://github.com/57ave/R-type/wiki/COMPLETE_FILE_GUIDE)** - Complete file guide
+- **[Complete File Guide](https://github.com/57ave/R-type/wiki/COMPLETE_FILE_GUIDE)** - Complete file guide
 
 ---
 
