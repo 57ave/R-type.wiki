@@ -5,15 +5,15 @@ Welcome to the **R-Type Game Wiki**! This wiki serves as the central hub for all
 ## Quick Navigation
 
 **First time here?**
-- Start with [Game Architecture](https://github.com/57ave/R-type/game-architecture.md) for a high-level overview
-- Then read [Building and Running](https://github.com/57ave/R-type/build-and-run.md) to set up the project
+- Start with [Game Architecture](https://github.com/57ave/R-type/wiki/game-architecture.md) for a high-level overview
+- Then read [Building and Running](https://github.com/57ave/R-type/wiki/build-and-run.md) to set up the project
 
 **Looking for specific information?**
-- **Engine Architecture**: [Engine](https://github.com/57ave/R-type/engine.md) → [Detailed Architecture](https://github.com/57ave/R-type/engine-detailed.md) → [ECS Deep Dive](https://github.com/57ave/R-type/ecs-system.md)
-- **Networking**: [Networking Overview](https://github.com/57ave/R-type/overview.md) → [Client Module](https://github.com/57ave/R-type/client-module.md) → [Server Module](https://github.com/57ave/R-type/server-module.md)
-- **Game Mechanics**: [Game](https://github.com/57ave/R-type/game.md) → [Game Module](https://github.com/57ave/R-type/game-module.md) → [Gameplay Mechanics](https://github.com/57ave/R-type/gameplay-mechanics.md)
-- **Scripting**: [Lua Scripting](https://github.com/57ave/R-type/lua-scripting.md)
-- **Development**: [Development Tools](https://github.com/57ave/R-type/development-tools.md) → [Contributing](chttps://github.com/57ave/R-type/ontributing.md)
+- **Engine Architecture**: [Engine](https://github.com/57ave/R-type/wiki/engine.md) → [Detailed Architecture](https://github.com/57ave/R-type/wiki/engine-detailed.md) → [ECS Deep Dive](https://github.com/57ave/R-type/wiki/ecs-system.md)
+- **Networking**: [Networking Overview](https://github.com/57ave/R-type/wiki/overview.md) → [Client Module](https://github.com/57ave/R-type/wiki/client-module.md) → [Server Module](https://github.com/57ave/R-type/wiki/server-module.md)
+- **Game Mechanics**: [Game](https://github.com/57ave/R-type/wiki/game.md) → [Game Module](https://github.com/57ave/R-type/wiki/game-module.md) → [Gameplay Mechanics](https://github.com/57ave/R-type/wiki/gameplay-mechanics.md)
+- **Scripting**: [Lua Scripting](https://github.com/57ave/R-type/wiki/lua-scripting.md)
+- **Development**: [Development Tools](https://github.com/57ave/R-type/wiki/development-tools.md) → [Contributing](chttps://github.com/57ave/R-type/wiki/ontributing.md)
 
 ## Table of Contents
 
@@ -92,10 +92,10 @@ For detailed setup instructions, see [Building and Running](build-and-run.md).
 
 | Module | Purpose | Documentation |
 |--------|---------|---|
-| **Engine** | Core systems: ECS, rendering, audio, input, scripting, networking foundation | [Overview](https://github.com/57ave/R-type/engine.md) / [Detailed](https://github.com/57ave/R-type/engine-detailed.md) |
-| **Game** | Gameplay mechanics: player controls, enemy AI, power-ups, stage progression | [Overview](https://github.com/57ave/R-type/game.md) / [Detailed](https://github.com/57ave/R-type/game-module.md) |
-| **Client** | Multiplayer client: connection, input handling, state sync, rendering | [Architecture](https://github.com/57ave/R-type/client-module.md) |
-| **Server** | Multiplayer server: state management, broadcasting, rule enforcement | [Architecture](https://github.com/57ave/R-type/server-module.md) |
+| **Engine** | Core systems: ECS, rendering, audio, input, scripting, networking foundation | [Overview](https://github.com/57ave/R-type/wiki/engine.md) / [Detailed](https://github.com/57ave/R-type/wiki/engine-detailed.md) |
+| **Game** | Gameplay mechanics: player controls, enemy AI, power-ups, stage progression | [Overview](https://github.com/57ave/R-type/wiki/game.md) / [Detailed](https://github.com/57ave/R-type/wiki/game-module.md) |
+| **Client** | Multiplayer client: connection, input handling, state sync, rendering | [Architecture](https://github.com/57ave/R-type/wiki/client-module.md) |
+| **Server** | Multiplayer server: state management, broadcasting, rule enforcement | [Architecture](https://github.com/57ave/R-type/wiki/server-module.md) |
 
 ### Key Architectural Patterns
 
@@ -121,29 +121,29 @@ See [Wiki Architecture](WIKI_ARCHITECTURE.md) for detailed explanation of docume
 ## Development Resources
 
 ### Architecture & Design
-- [Game Architecture Overview](https://github.com/57ave/R-type/game-architecture.md)
-- [Architecture Documentation Index](https://github.com/57ave/R-type/README.md)
-- [ECS System - Deep Dive](https://github.com/57ave/R-type/ecs-system.md)
+- [Game Architecture Overview](https://github.com/57ave/R-type/wiki/game-architecture.md)
+- [Architecture Documentation Index](https://github.com/57ave/R-type/wiki/README.md)
+- [ECS System - Deep Dive](https://github.com/57ave/R-type/wiki/ecs-system.md)
 
 ### Gameplay
-- [Gameplay Mechanics](https://github.com/57ave/R-type/gameplay-mechanics.md)
-- [Power-ups System](https://github.com/57ave/R-type/power-ups.md)
+- [Gameplay Mechanics](https://github.com/57ave/R-type/wiki/gameplay-mechanics.md)
+- [Power-ups System](https://github.com/57ave/R-type/wiki/power-ups.md)
 
 ### Networking
-- [Networking Overview](https://github.com/57ave/R-type/overview.md)
-- [Network Protocol Specification](https://github.com/57ave/R-type/protocol.md)
-- [Client Module Architecture](https://github.com/57ave/R-type/client-module.md)
-- [Server Module Architecture](https://github.com/57ave/R-type/server-module.md)
+- [Networking Overview](https://github.com/57ave/R-type/wiki/overview.md)
+- [Network Protocol Specification](https://github.com/57ave/R-type/wiki/protocol.md)
+- [Client Module Architecture](https://github.com/57ave/R-type/wiki/client-module.md)
+- [Server Module Architecture](https://github.com/57ave/R-type/wiki/server-module.md)
 
 ### Development
-- [Building and Running](https://github.com/57ave/R-type/build-and-run.md)
-- [Development Tools](https://github.com/57ave/R-type/development-tools.md)
-- [Lua Scripting Guide](https://github.com/57ave/R-type/lua-scripting.md)
-- [Project File Structure](https://github.com/57ave/R-type/reference/file-structure.md)
+- [Building and Running](https://github.com/57ave/R-type/wiki/build-and-run.md)
+- [Development Tools](https://github.com/57ave/R-type/wiki/development-tools.md)
+- [Lua Scripting Guide](https://github.com/57ave/R-type/wiki/lua-scripting.md)
+- [Project File Structure](https://github.com/57ave/R-type/wiki/reference/file-structure.md)
 
 ### Community
-- [Contributing Guidelines](https://github.com/57ave/R-type/contributing.md)
-- [Troubleshooting](https://github.com/57ave/R-type/troubleshooting.md)
+- [Contributing Guidelines](https://github.com/57ave/R-type/wiki/contributing.md)
+- [Troubleshooting](https://github.com/57ave/R-type/wiki/troubleshooting.md)
 
 ---
 
