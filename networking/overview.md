@@ -14,8 +14,8 @@ This document provides an overview of the networking architecture in R-Type, cov
 ## Quick Reference
 
 For detailed implementation documentation:
-- **[Client Module Architecture](../architecture/client-module.md)** - Client-side networking implementation
-- **[Server Module Architecture](../architecture/server-module.md)** - Server-side implementation
+- **[Client Module Architecture](../client-module.md)** - Client-side networking implementation
+- **[Server Module Architecture](../server-module.md)** - Server-side implementation
 - **[Network Protocol](protocol.md)** - Detailed packet specifications
 
 ## Architecture

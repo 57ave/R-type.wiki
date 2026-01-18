@@ -76,6 +76,6 @@ Each document focuses on a specific aspect:
 - [Game Architecture](../game-architecture.md) - High-level architecture overview
 - [Engine Overview](../engine.md) - Quick reference for engine responsibilities
 - [Game Overview](../game.md) - Quick reference for game module responsibilities
-- [Networking Overview](../networking/overview.md) - Networking concepts
-- [Network Protocol](../networking/protocol.md) - Wire protocol specifications
+- [Networking Overview](../overview.md) - Networking concepts
+- [Network Protocol](../protocol.md) - Wire protocol specifications
 - [Lua Scripting](../lua-scripting.md) - Scripting integration guide

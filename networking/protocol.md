@@ -443,4 +443,4 @@ Client receives and renders:
 
 ---
 
-For implementation details, see [Networking Overview](overview.md) and [Client Module](../architecture/client-module.md).
+For implementation details, see [Networking Overview](overview.md) and [Client Module](../client-module.md).

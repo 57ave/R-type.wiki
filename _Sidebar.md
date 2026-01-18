@@ -10,24 +10,24 @@
 
 ## 🏗️ Architecture
 - **[Architecture Index](architecture/README)**
-  - [Engine - Detailed](https://github.com/57ave/R-type/wiki/architecture/engine-detailed)
-  - [ECS System](https://github.com/57ave/R-type/wiki/architecture/ecs-system)
-  - [Client Module](https://github.com/57ave/R-type/wiki/architecture/client-module)
-  - [Server Module](https://github.com/57ave/R-type/wiki/architecture/server-module)
-  - [Game Module](https://github.com/57ave/R-type/wiki/architecture/game-module)
+  - [Engine - Detailed](https://github.com/57ave/R-type//engine-detailed)
+  - [ECS System](https://github.com/57ave/R-type//ecs-system)
+  - [Client Module](https://github.com/57ave/R-type//client-module)
+  - [Server Module](https://github.com/57ave/R-type//server-module)
+  - [Game Module](https://github.com/57ave/R-type//game-module)
 
 ---
 
 ## 🎮 Gameplay
 - **[Gameplay Mechanics](https://github.com/57ave/R-type/wiki/gameplay-mechanics)**
 - **Gameplay Details**
-  - [Power-ups](https://github.com/57ave/R-type/wiki/gameplay/power-ups)
+  - [Power-ups](https://github.com/57ave/R-type//power-ups)
 
 ---
 
 ## 🌐 Networking
-- **[Networking Overview](https://github.com/57ave/R-type/wiki/networking/overview)**
-- **[Protocol Specification](https://github.com/57ave/R-type/wiki/networking/protocol)**
+- **[Networking Overview](https://github.com/57ave/R-type/wiki/overview)**
+- **[Protocol Specification](https://github.com/57ave/R-type/wiki/protocol)**
 
 ---
 
@@ -49,22 +49,22 @@
 ## 👥 By Role
 
 ### 👨‍💻 Engine Developers
-1. [Engine - Detailed](https://github.com/57ave/R-type/wiki/architecture/engine-detailed)
-2. [ECS System](https://github.com/57ave/R-type/wiki/architecture/ecs-system)
+1. [Engine - Detailed](https://github.com/57ave/R-type//engine-detailed)
+2. [ECS System](https://github.com/57ave/R-type//ecs-system)
 3. [Development Tools](https://github.com/57ave/R-type/wiki/development-tools)
 4. [File Structure](https://github.com/57ave/R-type/wiki/reference/file-structure)
 
 ### 🎮 Game Developers
 1. [Gameplay Mechanics](https://github.com/57ave/R-type/wiki/gameplay-mechanics)
-2. [Power-ups](https://github.com/57ave/R-type/wiki/gameplay/power-ups)
+2. [Power-ups](https://github.com/57ave/R-type//power-ups)
 3. [Lua Scripting](https://github.com/57ave/R-type/wiki/lua-scripting)
 4. [Development Tools](https://github.com/57ave/R-type/wiki/development-tools)
 
 ### 🌐 Network Programmers
-1. [Networking Overview](https://github.com/57ave/R-type/wiki/networking/overview)
-2. [Protocol Specification](https://github.com/57ave/R-type/wiki/networking/protocol)
-3. [Client Module](https://github.com/57ave/R-type/wiki/architecture/client-module)
-4. [Server Module](https://github.com/57ave/R-type/wiki/architecture/server-module)
+1. [Networking Overview](https://github.com/57ave/R-type/wiki/overview)
+2. [Protocol Specification](https://github.com/57ave/R-type/wiki/protocol)
+3. [Client Module](https://github.com/57ave/R-type//client-module)
+4. [Server Module](https://github.com/57ave/R-type//server-module)
 
 ### 🤝 Contributors
 1. [Contributing Guide](https://github.com/57ave/R-type/wiki/contributing)
@@ -75,7 +75,7 @@
 ---
 
 ## 🔗 Quick Links
-- **[Game Module](https://github.com/57ave/R-type/wiki/architecture/game-module)** - Game logic structure
+- **[Game Module](https://github.com/57ave/R-type//game-module)** - Game logic structure
 - **[Complete File Guide](https://github.com/57ave/R-type/wiki/COMPLETE_FILE_GUIDE)** - Complete file guide
 
 ---

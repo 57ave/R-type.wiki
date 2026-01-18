@@ -440,4 +440,4 @@ The Client module provides:
 - ✅ Client-side interpolation
 - ✅ Robust error handling
 
-For more details on networking, see [Networking Overview](../networking/overview.md) and [Protocol Specification](../networking/protocol.md).
+For more details on networking, see [Networking Overview](../overview.md) and [Protocol Specification](../protocol.md).
