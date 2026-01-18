@@ -318,5 +318,4 @@ R-Type's networking provides:
 - ✅ Scalable client-server model
 - ✅ Lag compensation and prediction
 
-For protocol details, see [Protocol Specification](protocol.md).  
-For synchronization strategies, see [Synchronization](synchronization.md).
+For protocol details, see [Protocol Specification](protocol.md).

@@ -20,7 +20,6 @@
 ## 🎮 Gameplay
 - **[Gameplay Mechanics](https://github.com/57ave/R-type/wiki/gameplay-mechanics)**
 - **Gameplay Details**
-  - [Enemy AI](https://github.com/57ave/R-type/wiki/gameplay/enemy-ai)
   - [Power-ups](https://github.com/57ave/R-type/wiki/gameplay/power-ups)
 
 ---
@@ -56,9 +55,9 @@
 
 ### 🎮 Game Developers
 1. [Gameplay Mechanics](https://github.com/57ave/R-type/wiki/gameplay-mechanics)
-2. [Enemy AI](https://github.com/57ave/R-type/wiki/gameplay/enemy-ai)
-3. [Power-ups](https://github.com/57ave/R-type/wiki/gameplay/power-ups)
-4. [Lua Scripting](https://github.com/57ave/R-type/wiki/lua-scripting)
+2. [Power-ups](https://github.com/57ave/R-type/wiki/gameplay/power-ups)
+3. [Lua Scripting](https://github.com/57ave/R-type/wiki/lua-scripting)
+4. [Development Tools](https://github.com/57ave/R-type/wiki/development-tools)
 
 ### 🌐 Network Programmers
 1. [Networking Overview](https://github.com/57ave/R-type/wiki/networking/overview)

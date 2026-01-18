@@ -302,13 +302,10 @@ wiki/                       # User-facing wiki
 │   ├── client-module.md
 │   └── server-module.md
 ├── gameplay/
-│   ├── enemy-ai.md
-│   ├── power-ups.md
-│   └── stage-design.md
+│   └── power-ups.md
 ├── networking/
 │   ├── overview.md
-│   ├── protocol.md
-│   └── synchronization.md
+│   └── protocol.md
 └── ...
 ```
 

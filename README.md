@@ -16,18 +16,14 @@ Welcome to the **R-Type Game Wiki**! This is the comprehensive documentation hub
 - [Build and Run](build-and-run.md) - Complete build instructions for all platforms
 - [Development Tools](development-tools.md) - Dev console, profiler, and debugging tools
 - [Lua Scripting](lua-scripting.md) - Lua integration and API reference
-- [Hot Reload System](development/hot-reload.md) - Live script reloading guide
 
 ### 🎮 Gameplay
 - [Gameplay Mechanics](gameplay-mechanics.md) - Core game mechanics and rules
-- [Enemy AI](gameplay/enemy-ai.md) - Enemy behavior patterns and boss mechanics
 - [Power-ups & Items](gameplay/power-ups.md) - Collectible items and their effects
-- [Stage Design](gameplay/stage-design.md) - Level design and progression
 
 ### 🔗 Networking
 - [Networking Overview](networking/overview.md) - Client-server communication
 - [Protocol Specification](networking/protocol.md) - Packet structure and types
-- [Synchronization](networking/synchronization.md) - Game state sync strategies
 
 ### 📚 Reference & Guides
 - [File Structure](reference/file-structure.md) - Project directory organization
@@ -88,7 +84,7 @@ For a detailed breakdown, see [Game Architecture](game-architecture.md).
 ### For Game Developers
 - Start with [Gameplay Mechanics](gameplay-mechanics.md)
 - Learn about [Lua Scripting](lua-scripting.md)
-- Check out [Enemy AI](gameplay/enemy-ai.md) and [Power-ups](gameplay/power-ups.md)
+- Check out [Power-ups](gameplay/power-ups.md)
 
 ### For Engine Developers
 - Read [Engine Module - Detailed](architecture/engine-detailed.md)
@@ -98,7 +94,6 @@ For a detailed breakdown, see [Game Architecture](game-architecture.md).
 ### For Network Programmers
 - Start with [Networking Overview](networking/overview.md)
 - Study [Protocol Specification](networking/protocol.md)
-- Understand [Synchronization](networking/synchronization.md)
 
 ### For Contributors
 - Review [Contributing](contributing.md) guidelines

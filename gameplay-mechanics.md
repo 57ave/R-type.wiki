@@ -205,6 +205,4 @@ Affects: Enemy health, damage, speed, fire rate
 
 ---
 
-Refer to the [Lua Scripting](lua-scripting.md) page for details on configuring gameplay mechanics.  
-See [Enemy AI](gameplay/enemy-ai.md) for detailed enemy information.  
-Check [Power-ups & Items](gameplay/power-ups.md) for collectible details.
+Refer to the [Lua Scripting](lua-scripting.md) page for details on configuring gameplay mechanics.

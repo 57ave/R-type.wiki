@@ -420,4 +420,4 @@ The Game module brings the R-Type gameplay to life by implementing:
 
 All while leveraging the flexible ECS architecture provided by the Engine module.
 
-For more details, see [Gameplay Mechanics](../gameplay-mechanics.md) and [Enemy AI](../gameplay/enemy-ai.md).
+For more details, see [Gameplay Mechanics](../gameplay-mechanics.md).

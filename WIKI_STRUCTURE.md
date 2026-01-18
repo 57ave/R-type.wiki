@@ -18,7 +18,6 @@ wiki/
 │   └── server-module.md              (Server-side implementation)
 │
 ├── gameplay/                          (Gameplay details)
-│   ├── enemy-ai.md                   (Enemy types and behaviors)
 │   └── power-ups.md                  (Power-up system)
 │
 ├── networking/                        (Networking documentation)
@@ -49,7 +48,6 @@ wiki/
 
 #### 🎮 For Game Developers
 - Start: [Gameplay Mechanics](gameplay-mechanics.md)
-- Enemies: [Enemy AI](gameplay/enemy-ai.md)
 - Items: [Power-ups](gameplay/power-ups.md)
 - Scripting: [Lua Scripting](lua-scripting.md)
 
@@ -81,7 +79,6 @@ wiki/
 | Document | Purpose |
 |----------|---------|
 | [Gameplay Mechanics](gameplay-mechanics.md) | Player controls, combat, progression |
-| [Enemy AI](gameplay/enemy-ai.md) | Enemy types, behavior patterns |
 | [Power-ups](gameplay/power-ups.md) | Collectible items & effects |
 
 #### Networking
@@ -199,7 +196,6 @@ wiki/
 
 **Adding game mechanics**:
 - Update [Gameplay Mechanics](gameplay-mechanics.md)
-- Add to [Enemy AI](gameplay/enemy-ai.md) or [Power-ups](gameplay/power-ups.md) as needed
 - Update Lua scripting guide if API changes
 
 **Modifying build process**:
