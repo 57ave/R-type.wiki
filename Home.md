@@ -5,15 +5,15 @@ Welcome to the **R-Type Game Wiki**! This wiki serves as the central hub for all
 ## Quick Navigation
 
 **First time here?**
-- Start with [Game Architecture](game-architecture.md) for a high-level overview
-- Then read [Building and Running](build-and-run.md) to set up the project
+- Start with [Game Architecture](https://github.com/57ave/R-type/wiki/game-architecture.md) for a high-level overview
+- Then read [Building and Running](https://github.com/57ave/R-type/wiki/build-and-run.md) to set up the project
 
 **Looking for specific information?**
-- **Engine Architecture**: [Engine](engine.md) → [Detailed Architecture](architecture/engine-detailed.md) → [ECS Deep Dive](architecture/ecs-system.md)
-- **Networking**: [Networking Overview](networking/overview.md) → [Client Module](architecture/client-module.md) → [Server Module](architecture/server-module.md)
-- **Game Mechanics**: [Game](game.md) → [Game Module](architecture/game-module.md) → [Gameplay Mechanics](gameplay-mechanics.md)
-- **Scripting**: [Lua Scripting](lua-scripting.md)
-- **Development**: [Development Tools](development-tools.md) → [Contributing](contributing.md)
+- **Engine Architecture**: [Engine](https://github.com/57ave/R-type/wiki/engine.md) → [Detailed Architecture](https://github.com/57ave/R-type/wiki/architecture/engine-detailed.md) → [ECS Deep Dive](https://github.com/57ave/R-type/wiki/architecture/ecs-system.md)
+- **Networking**: [Networking Overview](https://github.com/57ave/R-type/wiki/networking/overview.md) → [Client Module](https://github.com/57ave/R-type/wiki/architecture/client-module.md) → [Server Module](https://github.com/57ave/R-type/wiki/architecture/server-module.md)
+- **Game Mechanics**: [Game](https://github.com/57ave/R-type/wiki/game.md) → [Game Module](https://github.com/57ave/R-type/wiki/architecture/game-module.md) → [Gameplay Mechanics](https://github.com/57ave/R-type/wiki/gameplay-mechanics.md)
+- **Scripting**: [Lua Scripting](https://github.com/57ave/R-type/wiki/lua-scripting.md)
+- **Development**: [Development Tools](https://github.com/57ave/R-type/wiki/development-tools.md) → [Contributing](chttps://github.com/57ave/R-type/wiki/ontributing.md)
 
 ## Table of Contents
 
@@ -92,10 +92,10 @@ For detailed setup instructions, see [Building and Running](build-and-run.md).
 
 | Module | Purpose | Documentation |
 |--------|---------|---|
-| **Engine** | Core systems: ECS, rendering, audio, input, scripting, networking foundation | [Overview](engine.md) / [Detailed](architecture/engine-detailed.md) |
-| **Game** | Gameplay mechanics: player controls, enemy AI, power-ups, stage progression | [Overview](game.md) / [Detailed](architecture/game-module.md) |
-| **Client** | Multiplayer client: connection, input handling, state sync, rendering | [Architecture](architecture/client-module.md) |
-| **Server** | Multiplayer server: state management, broadcasting, rule enforcement | [Architecture](architecture/server-module.md) |
+| **Engine** | Core systems: ECS, rendering, audio, input, scripting, networking foundation | [Overview](https://github.com/57ave/R-type/wiki/engine.md) / [Detailed](https://github.com/57ave/R-type/wiki/architecture/engine-detailed.md) |
+| **Game** | Gameplay mechanics: player controls, enemy AI, power-ups, stage progression | [Overview](https://github.com/57ave/R-type/wiki/game.md) / [Detailed](https://github.com/57ave/R-type/wiki/architecture/game-module.md) |
+| **Client** | Multiplayer client: connection, input handling, state sync, rendering | [Architecture](https://github.com/57ave/R-type/wiki/architecture/client-module.md) |
+| **Server** | Multiplayer server: state management, broadcasting, rule enforcement | [Architecture](https://github.com/57ave/R-type/wiki/architecture/server-module.md) |
 
 ### Key Architectural Patterns
 
@@ -121,29 +121,29 @@ See [Wiki Architecture](WIKI_ARCHITECTURE.md) for detailed explanation of docume
 ## Development Resources
 
 ### Architecture & Design
-- [Game Architecture Overview](game-architecture.md)
-- [Architecture Documentation Index](architecture/README.md)
-- [ECS System - Deep Dive](architecture/ecs-system.md)
+- [Game Architecture Overview](https://github.com/57ave/R-type/wiki/game-architecture.md)
+- [Architecture Documentation Index](https://github.com/57ave/R-type/wiki/architecture/README.md)
+- [ECS System - Deep Dive](https://github.com/57ave/R-type/wiki/architecture/ecs-system.md)
 
 ### Gameplay
-- [Gameplay Mechanics](gameplay-mechanics.md)
-- [Power-ups System](gameplay/power-ups.md)
+- [Gameplay Mechanics](https://github.com/57ave/R-type/wiki/gameplay-mechanics.md)
+- [Power-ups System](https://github.com/57ave/R-type/wiki/gameplay/power-ups.md)
 
 ### Networking
-- [Networking Overview](networking/overview.md)
-- [Network Protocol Specification](networking/protocol.md)
-- [Client Module Architecture](architecture/client-module.md)
-- [Server Module Architecture](architecture/server-module.md)
+- [Networking Overview](https://github.com/57ave/R-type/wiki/networking/overview.md)
+- [Network Protocol Specification](https://github.com/57ave/R-type/wiki/networking/protocol.md)
+- [Client Module Architecture](https://github.com/57ave/R-type/wiki/architecture/client-module.md)
+- [Server Module Architecture](https://github.com/57ave/R-type/wiki/architecture/server-module.md)
 
 ### Development
-- [Building and Running](build-and-run.md)
-- [Development Tools](development-tools.md)
-- [Lua Scripting Guide](lua-scripting.md)
-- [Project File Structure](reference/file-structure.md)
+- [Building and Running](https://github.com/57ave/R-type/wiki/build-and-run.md)
+- [Development Tools](https://github.com/57ave/R-type/wiki/development-tools.md)
+- [Lua Scripting Guide](https://github.com/57ave/R-type/wiki/lua-scripting.md)
+- [Project File Structure](https://github.com/57ave/R-type/wiki/reference/file-structure.md)
 
 ### Community
-- [Contributing Guidelines](contributing.md)
-- [Troubleshooting](troubleshooting.md)
+- [Contributing Guidelines](https://github.com/57ave/R-type/wiki/contributing.md)
+- [Troubleshooting](https://github.com/57ave/R-type/wiki/troubleshooting.md)
 
 ---
 
