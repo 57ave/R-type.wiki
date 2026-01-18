@@ -25,4 +25,10 @@ The **Game** module implements the core gameplay mechanics of the R-Type game. I
 - Integration with the engine for rendering, audio, and scripting.
 - Support for single-player and multiplayer modes.
 
-Refer to the [Game Architecture](game-architecture.md) page for an overview of how the game module interacts with other components.
+## Detailed Documentation
+
+For comprehensive information on game mechanics and architecture:
+- [Game Module Architecture](architecture/game-module.md)
+- [Gameplay Mechanics](gameplay-mechanics.md)
+
+See also the [Game Architecture](game-architecture.md) page for an overview of how the game module interacts with other components and the [Engine](engine.md) for core systems.

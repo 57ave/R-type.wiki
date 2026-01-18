@@ -6,13 +6,12 @@ The Engine module is the foundational system of the R-Type game, providing core 
 
 1. [Overview](#overview)
 2. [Core Subsystems](#core-subsystems)
-3. [ECS Architecture](#ecs-architecture)
-4. [Rendering Pipeline](#rendering-pipeline)
-5. [Audio System](#audio-system)
-6. [Input System](#input-system)
-7. [Scripting Integration](#scripting-integration)
-8. [Networking Foundation](#networking-foundation)
-9. [Performance Considerations](#performance-considerations)
+3. [Rendering Pipeline](#rendering-pipeline)
+4. [Audio System](#audio-system)
+5. [Input System](#input-system)
+6. [Scripting Integration](#scripting-integration)
+7. [Networking Foundation](#networking-foundation)
+8. [Performance Considerations](#performance-considerations)
 
 ## Overview
 
@@ -29,51 +28,15 @@ The Engine is responsible for:
 
 ### ECS (Entity-Component-System)
 
-Located in `engine/include/ecs/`:
+The Engine uses an **Entity-Component-System** pattern for managing game objects and their behaviors. For detailed information on ECS architecture, see [ECS System - Deep Dive](ecs-system.md).
 
-#### Components
-- **Definition**: Data containers that represent properties of entities
-- **Examples**: `Position`, `Velocity`, `Sprite`, `Health`, `Collider`
-- **Design**: Components are pure data with no logic
+**Key Points**:
+- Components are pure data containers
+- Entities are unique identifiers that aggregate components
+- Systems contain logic that operates on specific component combinations
+- The Coordinator is the central hub for ECS operations
 
-#### Entities
-- **Definition**: Unique identifiers that aggregate components
-- **Creation**: `Entity entity = coordinator.CreateEntity()`
-- **Destruction**: `coordinator.DestroyEntity(entity)`
-
-#### Systems
-- **Definition**: Logic that operates on entities with specific component combinations
-- **Examples**: `MovementSystem`, `RenderSystem`, `CollisionSystem`
-- **Design**: Systems iterate over entities matching their signature
-
-#### Coordinator
-- **Definition**: Central hub for ECS operations
-- **Responsibilities**:
-  - Creating and destroying entities
-  - Adding/removing components
-  - Registering systems
-  - Managing entity signatures
-
-```cpp
-// Example ECS Usage
-ECS::Coordinator coordinator;
-
-// Register components
-coordinator.RegisterComponent<Position>();
-coordinator.RegisterComponent<Velocity>();
-
-// Create entity
-ECS::Entity entity = coordinator.CreateEntity();
-coordinator.AddComponent(entity, Position{100, 200});
-coordinator.AddComponent(entity, Velocity{5, 0});
-
-// Create system
-auto movementSystem = coordinator.RegisterSystem<MovementSystem>();
-ECS::Signature signature;
-signature.set(coordinator.GetComponentType<Position>(), true);
-signature.set(coordinator.GetComponentType<Velocity>(), true);
-coordinator.SetSystemSignature<MovementSystem>(signature);
-```
+Located in `engine/include/ecs/`
 
 ### Rendering Pipeline
 

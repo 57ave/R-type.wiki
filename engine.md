@@ -8,6 +8,7 @@ The **Engine** module is the core of the R-Type game, providing essential system
 - Manages entities and their components.
 - Decouples game logic from data, making the game modular and extensible.
 - Provides efficient updates and queries for game objects.
+- See [ECS System - Deep Dive](architecture/ecs-system.md) for comprehensive documentation.
 
 ### 2. Rendering
 - Handles graphics and visual effects.
@@ -35,4 +36,10 @@ The **Engine** module is the core of the R-Type game, providing essential system
 - High performance for real-time gameplay.
 - Cross-platform compatibility.
 
-Refer to the [Game Architecture](game-architecture.md) page for an overview of how the engine interacts with other modules.
+## Detailed Documentation
+
+For comprehensive information on the Engine architecture, see:
+- [Engine Module - Detailed Architecture](architecture/engine-detailed.md)
+- [ECS System - Deep Dive](architecture/ecs-system.md)
+
+See also the [Game Architecture](game-architecture.md) page for an overview of how the engine interacts with other modules.

@@ -11,6 +11,13 @@ This document provides an overview of the networking architecture in R-Type, cov
 5. [Latency Handling](#latency-handling)
 6. [Bandwidth Optimization](#bandwidth-optimization)
 
+## Quick Reference
+
+For detailed implementation documentation:
+- **[Client Module Architecture](../architecture/client-module.md)** - Client-side networking implementation
+- **[Server Module Architecture](../architecture/server-module.md)** - Server-side implementation
+- **[Network Protocol](protocol.md)** - Detailed packet specifications
+
 ## Architecture
 
 ### Client-Server Model

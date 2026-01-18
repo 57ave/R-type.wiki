@@ -2,101 +2,148 @@
 
 Welcome to the **R-Type Game Wiki**! This wiki serves as the central hub for all documentation related to the R-Type game project. Here, you'll find detailed information about the game's architecture, development tools, gameplay mechanics, and more.
 
+## Quick Navigation
+
+**First time here?**
+- Start with [Game Architecture](game-architecture.md) for a high-level overview
+- Then read [Building and Running](build-and-run.md) to set up the project
+
+**Looking for specific information?**
+- **Engine Architecture**: [Engine](engine.md) → [Detailed Architecture](architecture/engine-detailed.md) → [ECS Deep Dive](architecture/ecs-system.md)
+- **Networking**: [Networking Overview](networking/overview.md) → [Client Module](architecture/client-module.md) → [Server Module](architecture/server-module.md)
+- **Game Mechanics**: [Game](game.md) → [Game Module](architecture/game-module.md) → [Gameplay Mechanics](gameplay-mechanics.md)
+- **Scripting**: [Lua Scripting](lua-scripting.md)
+- **Development**: [Development Tools](development-tools.md) → [Contributing](contributing.md)
+
 ## Table of Contents
 
 1. [Overview](#overview)
-2. [Getting Started](#getting-started)
-3. [Game Architecture](#game-architecture)
-4. [Development Tools](#development-tools)
-5. [Gameplay Mechanics](#gameplay-mechanics)
-6. [Lua Scripting](#lua-scripting)
-
+2. [Quick Start](#quick-start)
+3. [Architecture](#architecture)
+4. [Documentation Structure](#documentation-structure)
+5. [Development Resources](#development-resources)
 
 ---
 
 ## Overview
 
 The R-Type game is a modern reimagining of the classic arcade shooter. It features:
-- Multiplayer support
-- Advanced enemy AI
-- Customizable gameplay mechanics
-- Lua scripting for rapid development
+- Multiplayer support with client-server architecture
+- Advanced enemy AI with multiple behavior patterns
+- Entity-Component-System (ECS) architecture for modular design
+- Lua scripting for rapid development and customization
 - Integrated developer tools (console and profiler)
-
-This wiki provides all the resources you need to understand, develop, and contribute to the project.
+- Cross-platform support (macOS, Linux, Windows)
 
 ---
 
-## Getting Started
+## Quick Start
 
 ### Prerequisites
 - **Operating System**: macOS, Linux, or Windows
-- **Dependencies**: CMake, SFML, Lua
+- **Build Tool**: CMake 3.10+
 - **Compiler**: GCC, Clang, or MSVC
+- **Dependencies**: SFML, Lua
 
-### Cloning the Repository
+### Setup
 ```bash
 git clone https://github.com/your-repo/r-type.git
 cd r-type
-```
-
-### Building the Project
-```bash
-mkdir build
-cd build
+mkdir build && cd build
 cmake ..
 make
 ```
 
-### Running the Game
+### Run
 ```bash
-./build/game/r-type_game
+./r-type_game              # Single-player
+./r-type_server            # Server
+./r-type_game --client     # Client (multiplayer)
 ```
 
----
-
-## Game Architecture
-
-The game is structured into the following modules:
-- **Engine**: Core systems (ECS, rendering, scripting, etc.)
-- **Game**: Gameplay logic and mechanics
-- **Client**: Multiplayer client
-- **Server**: Multiplayer server
-
-Refer to the [Game Architecture](game-architecture.md) page for detailed information.
+For detailed setup instructions, see [Building and Running](build-and-run.md).
 
 ---
 
-## Development Tools
+## Architecture
 
-The game includes integrated development tools:
-- **Dev Console**: Command-line interface for debugging
-- **Lua Profiler**: Real-time performance monitoring
+### High-Level Overview
+```
+┌──────────────────────────────────────┐
+│    Game Module (game.md)             │
+│    Gameplay mechanics & AI            │
+└──────────────────────────────────────┘
+                 ▲
+                 │
+┌──────────────────────────────────────┐
+│    Engine Module (engine.md)          │
+│    ECS, Rendering, Audio, Input      │
+└──────────────────────────────────────┘
+                 ▲
+         ┌───────┴───────┐
+         │               │
+    ┌────▼─────┐    ┌────▼──────┐
+    │  Client  │    │  Server    │
+    │ (game.md)│    │ (server.md)│
+    └──────────┘    └────────────┘
+```
 
-Refer to the [Development Tools](development-tools.md) page for usage instructions.
+### Core Modules
+
+| Module | Purpose | Documentation |
+|--------|---------|---|
+| **Engine** | Core systems: ECS, rendering, audio, input, scripting, networking foundation | [Overview](engine.md) / [Detailed](architecture/engine-detailed.md) |
+| **Game** | Gameplay mechanics: player controls, enemy AI, power-ups, stage progression | [Overview](game.md) / [Detailed](architecture/game-module.md) |
+| **Client** | Multiplayer client: connection, input handling, state sync, rendering | [Architecture](architecture/client-module.md) |
+| **Server** | Multiplayer server: state management, broadcasting, rule enforcement | [Architecture](architecture/server-module.md) |
+
+### Key Architectural Patterns
+
+- **ECS**: Entity-Component-System for data-oriented design
+- **Client-Server**: Server-authoritative multiplayer model
+- **Lua Scripting**: Dynamic gameplay configuration without recompilation
 
 ---
 
-## Gameplay Mechanics
+## Documentation Structure
 
-Learn about:
-- Player controls
-- Enemy types and behaviors
-- Power-ups and upgrades
-- Stages and waves
+The wiki is organized to avoid duplication and provide progressive disclosure:
 
-Refer to the [Gameplay Mechanics](gameplay-mechanics.md) page for details.
+- **Root-level files** (`engine.md`, `game.md`, etc.): Quick references and overviews
+- **`architecture/` folder**: Comprehensive technical documentation
+- **`networking/` folder**: Networking-specific documentation
+- **Other folders**: Gameplay mechanics, reference materials, guides
+
+See [Wiki Architecture](WIKI_ARCHITECTURE.md) for detailed explanation of documentation organization.
 
 ---
 
-## Lua Scripting
+## Development Resources
 
-The game uses Lua for:
-- Configuring gameplay mechanics
-- Creating UI elements
-- Writing custom scripts
+### Architecture & Design
+- [Game Architecture Overview](game-architecture.md)
+- [Architecture Documentation Index](architecture/README.md)
+- [ECS System - Deep Dive](architecture/ecs-system.md)
 
-Refer to the [Lua Scripting](lua-scripting.md) page for examples and API documentation.
+### Gameplay
+- [Gameplay Mechanics](gameplay-mechanics.md)
+- [Power-ups System](gameplay/power-ups.md)
+
+### Networking
+- [Networking Overview](networking/overview.md)
+- [Network Protocol Specification](networking/protocol.md)
+- [Client Module Architecture](architecture/client-module.md)
+- [Server Module Architecture](architecture/server-module.md)
+
+### Development
+- [Building and Running](build-and-run.md)
+- [Development Tools](development-tools.md)
+- [Lua Scripting Guide](lua-scripting.md)
+- [Project File Structure](reference/file-structure.md)
+
+### Community
+- [Contributing Guidelines](contributing.md)
+- [Troubleshooting](troubleshooting.md)
 
 ---
 
