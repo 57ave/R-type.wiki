@@ -27,6 +27,7 @@
 
 ## 🌐 Networking
 - **[Networking Overview](https://github.com/57ave/R-type/wiki/overview)**
+- **[Networking Optimisation & Benchmark](https://github.com/57ave/R-type/blob/main/docs/NETWORKING-OPTIMISATION-BENCHMARK.md)**
 - **[Protocol Specification](https://github.com/57ave/R-type/wiki/protocol)**
 
 ---
