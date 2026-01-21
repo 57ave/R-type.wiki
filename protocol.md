@@ -1,446 +1,177 @@
 # Network Protocol Specification
 
-This document specifies the R-Type network protocol in detail.
+This document is the **authoritative technical reference** for the R-Type Binary UDP Protocol.
+It defines the exact wire format, packet types, and serialization rules used by the engine.
 
-## Table of Contents
+## 1. Packet Structure
 
-1. [Protocol Overview](#protocol-overview)
-2. [Packet Format](#packet-format)
-3. [Packet Types](#packet-types)
-4. [Serialization](#serialization)
-5. [Examples](#examples)
+All packets begin with a fixed 14-byte header. Multi-byte integers are serialized in **Little-Endian**.
 
-## Protocol Overview
+### Header Format
 
-### Key Parameters
+| Offset | Size | Type | Field | Description |
+|---|---|---|---|---|
+| 0 | 2 | `uint16` | **Magic** | Fixed `0x5254` ("RT"). |
+| 2 | 1 | `uint8` | **Version** | Protocol Version (Default: 1). |
+| 3 | 1 | `uint8` | **Flags** | Reserved (Bit 0: Compressed). |
+| 4 | 2 | `uint16` | **Type** | Packet Type ID (see Section 2). |
+| 6 | 4 | `uint32` | **Seq** | Sequence number (monotonic). |
+| 10 | 4 | `uint32` | **Timestamp** | Sender timestamp (ms). |
 
-| Parameter | Value | Note |
-|-----------|-------|------|
-| **Transport** | UDP | Low latency |
-| **Default Port** | 4242 | Configurable |
-| **Packet Size** | ~512 bytes | Conservative limit |
-| **Tick Rate** | 60 Hz | Server simulation |
-| **Snapshot Rate** | 10 Hz | Broadcasting frequency |
-| **Timeout** | 30s | Client inactivity |
+**Total Header Size**: 14 Bytes.
+**Payload**: Follows immediately after the header.
 
-### Protocol Version
+---
 
-```
-Current Version: 1.0
-Backwards Compatible: No
-Protocol Magic: 0x52545950 ("RTYP")
-```
+## 2. Packet Type Registry
 
-## Packet Format
+ID values are `uint16`.
 
-### Header Structure
+### Connection & System (0x00 - 0x0F)
+| ID | Name | Direction | Payload | Description |
+|---|---|---|---|---|
+| `0x0001` | **CLIENT_HELLO** | Client -> Server | *Empty* | Initial handshake request. |
+| `0x0002` | **CLIENT_INPUT** | Client -> Server | `ClientInput` | Per-frame player input. |
+| `0x0003` | **CLIENT_PING** | Client -> Server | *Empty* | Keep-alive / Latency check. |
+| `0x0004` | **CLIENT_DISCONNECT** | Client -> Server | *Empty* | Graceful disconnection. |
 
-All packets start with a consistent header:
+### Gameplay State (0x10 - 0x1F)
+| ID | Name | Direction | Payload | Description |
+|---|---|---|---|---|
+| `0x0010` | **SERVER_WELCOME** | Server -> Client | `uint8` | Connection accepted. Payload is assigned PlayerID. |
+| `0x0011` | **WORLD_SNAPSHOT** | Server -> Client | `Snapshot` | Complete game state update. |
+| `0x0012` | **ENTITY_SPAWN** | Server -> Client | `EntityState` | (Optim) New entity created. |
+| `0x0013` | **ENTITY_DESTROY** | Server -> Client | `uint32` | Entity ID to remove. |
+| `0x0014` | **PLAYER_DIED** | Server -> Client | `PlayerDied` | Notification of player death. |
+| `0x0015` | **SERVER_PING_REPLY** | Server -> Client | *Empty* | Pong response. |
+| `0x0016` | **CLIENT_LEFT** | Server -> Client | *Empty* | Notification that a remote client disconnected. |
 
-```
-Offset  Size  Field              Type
-──────  ────  ─────              ────
-0       4     Magic              uint32_t (0x52545950)
-4       2     Version            uint16_t (0x0100 = v1.0)
-6       2     PacketType         uint16_t
-8       2     PayloadLength      uint16_t (bytes of payload)
-10      4     Timestamp          uint32_t (server ms)
-14      4     Checksum           uint32_t (CRC32)
-                                ────────
-Total Header Size: 18 bytes
-```
+### Room Management (0x20 - 0x3F)
+These packets manage the Lobby and Room lifecycle.
 
-### Example: Basic Packet Layout
+**Client Requests (0x20 - 0x2F)**
+| ID | Name | Payload | Description |
+|---|---|---|---|
+| `0x0020` | **CREATE_ROOM** | `CreateRoomPayload` | Request to create a new room. |
+| `0x0021` | **JOIN_ROOM** | `JoinRoomPayload` | Request to join a specific room. |
+| `0x0022` | **ROOM_LIST** | *Empty* | Request list of all public rooms. |
+| `0x0023` | **GAME_START** | *Empty* | Host request to start the game. |
+| `0x0024` | **RENAME_ROOM** | `RenameRoomPayload` | Host request to rename room. |
 
-```
-┌─────────────────┬─────────────┬─────────────────┐
-│  Header (18B)   │ Payload     │ Checksum (4B)   │
-├─────────────────┼─────────────┼─────────────────┤
-│ Magic (4)       │             │                 │
-│ Version (2)     │ Varies      │ CRC32           │
-│ Type (2)        │             │                 │
-│ Length (2)      │             │                 │
-│ Timestamp (4)   │             │                 │
-│ Checksum (4)    │             │                 │
-└─────────────────┴─────────────┴─────────────────┘
-```
+**Server Responses (0x30 - 0x3F)**
+| ID | Name | Payload | Description |
+|---|---|---|---|
+| `0x0030` | **ROOM_JOINED** | `RoomJoinedPayload` | Confirmation of joining a room. |
+| `0x0031` | **ROOM_LIST_REPLY** | `RoomListPayload` | Response containing list of rooms. |
+| `0x0032` | **ROOM_CREATED** | `uint32` | Confirmation of room creation (Payload: RoomID). |
+| `0x0033` | **ROOM_PLAYERS_UPDATE**| `RoomPlayersPayload`| Broadcast of current player list in room. |
+| `0x0034` | **CLIENT_TOGGLE_PAUSE**| *Empty* | Host toggles pause. |
+| `0x0035` | **SERVER_SET_PAUSE** | *Empty* | Broadcast pause state change. |
 
-## Packet Types
+### Communication (0x40 - 0x4F)
+| ID | Name | Direction | Payload | Description |
+|---|---|---|---|---|
+| `0x0040` | **CHAT_MESSAGE** | Bidirectional | `ChatMessage` | Text message relay. |
 
-All packet types are defined in `engine/include/network/RTypeProtocol.hpp`:
+---
 
-```cpp
-enum class GamePacketType : uint16_t {
-    // Client → Server
-    CLIENT_HELLO = 0x01,
-    CLIENT_INPUT = 0x02,
-    CLIENT_PING = 0x03,
-    CLIENT_DISCONNECT = 0x04,
-    
-    // Server → Client
-    SERVER_WELCOME = 0x10,
-    WORLD_SNAPSHOT = 0x11,
-    ENTITY_SPAWN = 0x12,
-    ENTITY_DESTROY = 0x13,
-    PLAYER_DIED = 0x14,
-    SERVER_PING_REPLY = 0x15,
-    CLIENT_LEFT = 0x16
-};
-```
+## 3. Payload Specifications
 
-### CLIENT_HELLO (0x01)
+All helper types (strings, lists) use the standard `Serializer`:
+*   **String**: `uint32 length` + `char[] bytes`.
+*   **Vector/List**: `uint32 count` + `T[] items`.
 
-Sent by client to initiate connection.
+### 3.1 Input & Gameplay
 
-```cpp
-struct ClientHello {
-    uint16_t protocolVersion;       // 0x0100
-    uint8_t clientVersion[4];       // "1.0.0"
-    char playerName[32];            // Player name
-    uint32_t reserved;              // Future use
-};
-```
-
-**Size**: 42 bytes  
-**Sent**: Once at connection  
-**Example**:
-```
-Player "Alice" connecting with v1.0.0
-```
-
-### SERVER_WELCOME (0x10)
-
-Sent by server in response to CLIENT_HELLO.
-
-```cpp
-struct ServerWelcome {
-    uint32_t playerId;              // Assigned player ID
-    uint32_t gameState;             // Current game phase
-    uint16_t maxPlayers;            // Server capacity
-    uint16_t currentPlayers;        // Players connected
-    uint16_t mapWidth;              // Game world width
-    uint16_t mapHeight;             // Game world height
-    uint32_t serverVersion;         // Server version
-};
-```
-
-**Size**: 22 bytes  
-**Sent**: Once per client connection  
-**Example**:
-```
-Player assigned ID 1001
-Server version 1.0.0
-Map size 1024x768
-10 of 16 players connected
-```
-
-### CLIENT_INPUT (0x02)
-
-Sent by client every frame with input.
-
+#### ClientInput (Packet 0x0002)
+Packed POD structure (3 Bytes).
 ```cpp
 struct ClientInput {
-    uint32_t playerId;              // Player ID
-    uint32_t sequenceNumber;        // Input sequence (for ordering)
-    uint8_t inputMask;              // Input bits
-    uint8_t reserved;               // Padding
+    uint8_t playerId;    // 0..255
+    uint8_t inputMask;   // Bitmask (0:Up, 1:Down, 2:Left, 3:Right, 4:Fire)
+    uint8_t chargeLevel; // 0=Normal, 1-5=Charged
 };
 ```
 
-**Input Mask Bits**:
-```
-Bit 0: Move Left
-Bit 1: Move Right
-Bit 2: Move Up
-Bit 3: Move Down
-Bit 4: Fire/Shoot
-Bit 5: Special Ability
-Bits 6-7: Reserved
-```
-
-**Size**: 10 bytes  
-**Sent**: Every frame (60 Hz)  
-**Example**:
-```
-inputMask = 0x14 (binary: 00010100)
-= Move Right (bit 1) + Fire (bit 4)
-```
-
-### WORLD_SNAPSHOT (0x11)
-
-Sent by server with current game state.
-
+#### WorldSnapshot (Packet 0x0011)
+Header followed by N entities.
 ```cpp
-struct WorldSnapshot {
-    uint32_t tick;                  // Server tick number
-    uint32_t timestamp;             // Server time (ms)
-    uint16_t entityCount;           // Number of entities
-    uint16_t removedCount;          // Entities to remove
-    
-    // Followed by:
-    // EntityData[] entities (entityCount entries)
-    // uint32_t[] removedEntityIds (removedCount entries)
+struct SnapshotHeader {
+    uint32_t entityCount;
 };
-
-struct EntityData {
-    uint32_t networkId;             // Unique entity ID
-    uint8_t entityType;             // Type (see EntityType enum)
-    uint16_t x;                     // Quantized X (0-2047)
-    uint16_t y;                     // Quantized Y (0-1535)
-    int8_t vx;                      // Quantized velocity X
-    int8_t vy;                      // Quantized velocity Y
-    uint8_t animation;              // Animation frame
-    uint8_t health;                 // Health percentage (0-100)
-    uint16_t flags;                 // Entity flags
-};
+// Followed by `entityCount` instances of EntityState (19 bytes each)
 ```
 
-**Entity Types**:
+#### EntityState
+Used in Snapshots and Spawn packets.
 ```cpp
-enum class EntityType : uint8_t {
-    ENTITY_PLAYER = 0,
-    ENTITY_MONSTER = 1,
-    ENTITY_PLAYER_MISSILE = 2,
-    ENTITY_MONSTER_MISSILE = 3,
-    ENTITY_OBSTACLE = 4,
-    ENTITY_POWERUP = 5,
-    ENTITY_EFFECT = 6
+struct EntityState {
+    uint32_t id;             // Unique Entity ID
+    uint8_t  type;           // EntityType Enum
+    int16_t  x, y;           // Position (Pixels)
+    int16_t  vx, vy;         // Velocity
+    uint8_t  hp;             // Health Points
+    uint8_t  playerLine;     // Sprite color index
+    uint8_t  playerId;       // Owner (if player)
+    uint8_t  chargeLevel;    // Missile charge
+    uint8_t  enemyType;      // Enemy variant
+    uint8_t  projectileType; // Projectile variant
 };
 ```
 
-**Flags**:
-```
-Bit 0: Invincible
-Bit 1: Damaged
-Bit 2: Dead
-Bits 3-15: Reserved
-```
+### 3.2 Room & Lobby
 
-**Size**: 10 bytes (header) + 12 bytes per entity  
-**Sent**: Every 100ms (10 Hz)  
-**Example**:
-```
-Snapshot tick 600
-100 entities total
-Removed: entity 520, 521
-Entity 0: Player at (512, 384) with health 80%
-Entity 1: Enemy at (800, 200) moving left
-...
-```
-
-### ENTITY_SPAWN (0x12)
-
-Sent by server when new entity appears (optimization).
-
+#### CreateRoom (0x0020)
 ```cpp
-struct EntitySpawn {
-    uint32_t networkId;
-    uint8_t entityType;
-    uint16_t x;
-    uint16_t y;
-    uint8_t team;                   // Team affiliation
-    uint32_t templateId;            // Entity template ID
+string name;
+uint8  maxPlayers;
+```
+
+#### JoinRoom (0x0021)
+```cpp
+uint32 roomId;
+```
+
+#### RoomJoined (0x0030)
+Sent to the client who successfully joined.
+```cpp
+uint32 roomId;
+string roomName;
+uint8  maxPlayers;
+uint32 hostPlayerId;
+```
+
+#### RoomListReply (0x0031)
+```cpp
+uint32 count;
+// Followed by `count` instances of RoomInfo:
+struct RoomInfo {
+    uint32 id;
+    string name;
+    uint8  currentPlayers;
+    uint8  maxPlayers;
 };
 ```
 
-**Size**: 14 bytes  
-**Sent**: As needed  
-
-### ENTITY_DESTROY (0x13)
-
-Sent by server when entity is removed.
-
+#### RoomPlayersUpdate (0x0033)
+Broadcast to room members when someone joins/leaves.
 ```cpp
-struct EntityDestroy {
-    uint32_t networkId;
-    uint8_t reason;                 // Why destroyed
-    uint16_t x;                     // Death location
-    uint16_t y;
+uint32 roomId;
+uint32 count;
+// Followed by `count` instances of PlayerInRoomInfo:
+struct PlayerInRoomInfo {
+    uint32 playerId;
+    string playerName;
+    bool   isHost;
+    bool   isReady;
 };
 ```
 
-**Destroy Reasons**:
-```
-0: Normal removal
-1: Defeated/killed
-2: Despawned
-3: Left game area
-```
-
-**Size**: 10 bytes
-
-### CLIENT_PING (0x03)
-
-Sent by client to check connection.
-
+### 3.3 Chat
+#### ChatMessage (0x0040)
 ```cpp
-struct ClientPing {
-    uint32_t clientTimestamp;       // Client's sending time
-    uint8_t reserved[4];
-};
+uint32 senderId;
+string senderName;
+string messageContent;
+uint32 roomId; // 0 for Global Lobby, >0 for Specific Room
 ```
-
-**Size**: 8 bytes  
-**Sent**: Every 5 seconds or on demand
-
-### SERVER_PING_REPLY (0x15)
-
-Sent by server in response to ping.
-
-```cpp
-struct ServerPingReply {
-    uint32_t clientTimestamp;       // Echo client timestamp
-    uint32_t serverTimestamp;       // Server time
-    uint8_t packetLoss;             // Estimated packet loss %
-};
-```
-
-**Size**: 12 bytes  
-**Allows client to calculate**: Latency = (serverTime - clientTime) / 2
-
-### PLAYER_DIED (0x14)
-
-Notification when a player is defeated.
-
-```cpp
-struct PlayerDied {
-    uint32_t victimPlayerId;
-    uint32_t killerPlayerId;        // 0 if environment/AI
-    uint16_t x;
-    uint16_t y;
-};
-```
-
-### CLIENT_DISCONNECT (0x04)
-
-Sent by client when gracefully disconnecting.
-
-```cpp
-struct ClientDisconnect {
-    uint32_t playerId;
-    uint8_t reason;                 // 0=User quit, 1=Game over
-    uint8_t reserved[3];
-};
-```
-
-## Serialization
-
-### Quantization
-
-**Position**: 0-2047 (11 bits)
-```
-Real: 0.0 to 1024.0 pixels
-Quantized: 0 to 2047
-Conversion: (position / 1024) * 2047
-```
-
-**Velocity**: -127 to 127 (8 bits signed)
-```
-Real: -256 to 256 pixels/second
-Quantized: -128 to 127
-Conversion: (velocity / 256) * 127
-```
-
-### Checksum (CRC32)
-
-```cpp
-uint32_t CalculateCRC32(const uint8_t* data, size_t length) {
-    uint32_t crc = 0xFFFFFFFF;
-    
-    for (size_t i = 0; i < length; ++i) {
-        crc = CRC32_TABLE[(crc ^ data[i]) & 0xFF] ^ (crc >> 8);
-    }
-    
-    return crc ^ 0xFFFFFFFF;
-}
-```
-
-## Examples
-
-### Example 1: Connection Sequence
-
-```
-Client                           Server
-  │                                │
-  ├──────── CLIENT_HELLO ────────►  │
-  │ Player: "Alice"                 │
-  │ Version: 1.0.0                  │
-  │                                 │
-  │ ◄─────── SERVER_WELCOME ───────┤
-  │ PlayerId: 1001                  │
-  │ MapSize: 1024x768               │
-  │                                 │
-  │ ◄─── WORLD_SNAPSHOT (initial) ──┤
-  │ 50 entities in game             │
-  │                                 │
-```
-
-### Example 2: Gameplay Loop
-
-```
-Frame 1 (t=0ms)
-Client                           Server
-  │ (renders last state)            │
-  │                                 │
-  ├──────── CLIENT_INPUT ────────►  │
-  │ inputMask: 0x06 (move right)    │
-  │ sequence: 1                     │
-  │                                 │
-
-Frame 2-6 (t=100ms)
-  │ (more inputs sent)              │
-  │                                 │
-  │ ◄─── WORLD_SNAPSHOT ───────────┤
-  │ tick: 6                         │
-  │ 50 entities with new positions  │
-  │ (client interpolates 100ms ago) │
-  │                                 │
-```
-
-### Example 3: Damage Notification
-
-```
-Server detects collision between projectile and enemy
-
-Server broadcasts:
-  ├─ ENTITY_DESTROY (projectile)
-  ├─ WORLD_SNAPSHOT (enemy health decreased)
-  └─ Enemy position updates to all clients
-
-Client receives and renders:
-  ├─ Enemy sprite flashes red
-  ├─ Explosion effect at collision point
-  └─ Health bar decreased
-```
-
----
-
-## Notes on Design
-
-### Why UDP?
-
-- **Latency**: No handshake or acknowledgment delays
-- **Bandwidth**: No retransmission of old data
-- **Suitability**: Real-time games tolerate packet loss
-
-### Why Quantization?
-
-- **Bandwidth Reduction**: 2 bytes instead of 4-8 per coordinate
-- **Acceptable Loss**: Game doesn't need pixel-perfect accuracy
-- **Smooth Interpolation**: Clients interpolate smoothly anyway
-
-### Why Snapshots vs. Deltas?
-
-- **Snapshots**: Every 100ms sends all entity data
-- **Advantage**: Simpler implementation, easier to debug
-- **Optimization Opportunity**: Send only changed entities
-
-### Why CRC32?
-
-- **Detection**: Catches bit-flips from network noise
-- **Not Encryption**: Doesn't prevent cheating (needs server validation)
-- **Performance**: Fast computation on modern CPUs
-
----
-
-For implementation details, see [Networking Overview](overview.md) and [Client Module](../client-module.md).
