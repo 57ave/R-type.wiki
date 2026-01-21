@@ -35,6 +35,7 @@
 ## 🛠️ Development
 - **[Build and Run](https://github.com/57ave/R-type/wiki/build-and-run)**
 - **[Build System & Deps](https://github.com/57ave/R-type/blob/main/docs/BUILD_SYSTEM.md)**
+- **[CI/CD Pipeline](cicd-pipeline)**
 - **[Development Tools](https://github.com/57ave/R-type/wiki/development-tools)**
 - **[Lua Scripting](https://github.com/57ave/R-type/wiki/lua-scripting)**
 
