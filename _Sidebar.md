@@ -34,6 +34,7 @@
 
 ## 🛠️ Development
 - **[Build and Run](https://github.com/57ave/R-type/wiki/build-and-run)**
+- **[Build System & Deps](https://github.com/57ave/R-type/blob/main/docs/BUILD_SYSTEM.md)**
 - **[Development Tools](https://github.com/57ave/R-type/wiki/development-tools)**
 - **[Lua Scripting](https://github.com/57ave/R-type/wiki/lua-scripting)**
 
@@ -66,6 +67,7 @@
 2. [Protocol Specification](https://github.com/57ave/R-type/wiki/protocol)
 3. [Client Module](https://github.com/57ave/R-type/wiki/client-module)
 4. [Server Module](https://github.com/57ave/R-type/wiki/server-module)
+5. [Room Management](https://github.com/57ave/R-type/blob/main/docs/NETWORK_ROOM_MANAGEMENT.md)
 
 ### 🤝 Contributors
 1. [Contributing Guide](https://github.com/57ave/R-type/wiki/contributing)
